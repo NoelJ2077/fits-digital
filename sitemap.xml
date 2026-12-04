@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://fits-digital.ch/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fits-digital.ch/index.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fits-digital.ch/assets/sites/rustsupport.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <!-- assets/sites/ -->
+  <url>
+    <loc>https://fits-digital.ch/assets/sites/agb.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fits-digital.ch/assets/sites/datenschutzbestimmungen.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://fits-digital.ch/assets/sites/impressum.html</loc>
+    <lastmod>2026-10-28</lastmod>
+  </url>
+  <url>
+    <loc>https://fits-digital.ch/assets/sites/m365-ecosystem.html</loc>
+    <lastmod>2026-10-28</lastmod>
+  </url>
+  <url>
+    <loc>https://fits-digital.ch/assets/sites/vertec-customizing.html</loc>
+    <lastmod>2026-10-28</lastmod>
+  </url>
+  
+</urlset>
+

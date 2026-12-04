@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100"
+     width="512" height="512"
+     role="img" aria-label="Logo F">
+
+  <!-- Hintergrund: Marineblau, gerundet.
+       Für LinkedIn rx="22" einfach entfernen. -->
+  <rect width="100" height="100" rx="22" fill="#072748"/>
+
+  <!-- Buchstabe F in Weiss: Stamm, oberer Arm, mittlerer Arm -->
+  <rect x="28" y="20" width="14" height="60" rx="5" fill="#F7FAFF"/>
+  <rect x="28" y="20" width="46" height="14" rx="5" fill="#F7FAFF"/>
+  <rect x="28" y="45" width="34" height="13" rx="5" fill="#F7FAFF"/>
+
+  <!-- Drei Pixel links in Hellblau, nach unten blasser -->
+  <rect x="11" y="20" width="9" height="9" rx="2" fill="#38BDEC"/>
+  <rect x="11" y="32" width="9" height="9" rx="2" fill="#38BDEC" opacity="0.65"/>
+  <rect x="11" y="44" width="9" height="9" rx="2" fill="#38BDEC" opacity="0.35"/>
+
+  <!-- Cursor unten rechts in Grau, liegend -->
+  <rect x="58" y="73" width="20" height="7" rx="2" fill="#8794A6"/>
+</svg>
