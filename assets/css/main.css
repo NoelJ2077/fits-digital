@@ -19,14 +19,14 @@
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root {
-  --background-color: #cacdcf; /* Background color for the entire website, including individual sections */
+  --background-color: #fafbfc; /* Background color for the entire website, including individual sections */
   --default-color: #343a40; /* Default color used for the majority of the text content across the entire website */
   --heading-color: #222222; /* Color for headings, subheadings and title throughout the website */
   --accent-color: #084f9e; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
   --accent-hover-color: #064582;
   --vertec-brand-color: #8cbe00;
   --vertec-text-color: #425800;
-  --surface-color: #dddee1; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
 
@@ -34,8 +34,8 @@
 :root {
   --nav-color: #222222;  /* The default color of the main navmenu links */
   --nav-hover-color: #084f9e; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #dddee1; /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #dddee1; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
+  --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
   --nav-dropdown-color: #222222; /* Used for navigation links of the dropdown items in the navigation menu. */
   --nav-dropdown-hover-color: #084f9e; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
@@ -43,8 +43,8 @@
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #c5c9ce;
-  --surface-color: #dddee1;
+  --background-color: #f1f4f7;
+  --surface-color: #ffffff;
 }
 
 .dark-background {
@@ -812,7 +812,7 @@ section,
 
 .hero:before {
   content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 15%);
+  background: color-mix(in srgb, var(--background-color), transparent 5%);
   position: absolute;
   bottom: 0;
   top: 0;
@@ -822,6 +822,95 @@ section,
 
 .hero .container {
   position: relative;
+}
+
+.hero-swiper {
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden;
+}
+
+.hero-swiper.swiper-initialized {
+  padding-bottom: 38px;
+}
+
+.hero-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.hero-swiper-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+}
+
+.hero-swiper:not(.swiper-initialized) .hero-swiper-controls {
+  display: none;
+}
+
+.hero-swiper-controls .swiper-pagination {
+  position: static;
+  width: auto;
+  line-height: 1;
+}
+
+.hero-swiper-controls .swiper-pagination-bullet {
+  background: var(--accent-color);
+  opacity: 0.4;
+}
+
+.hero-swiper-controls .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+.hero-swiper-button-prev,
+.hero-swiper-autoplay-toggle,
+.hero-swiper-button-next {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--contrast-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 12%);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.hero-swiper-button-prev {
+  left: 12px;
+}
+
+.hero-swiper-autoplay-toggle {
+  left: 58px;
+}
+
+.hero-swiper-button-next {
+  right: 12px;
+}
+
+.hero-swiper-button-prev:hover,
+.hero-swiper-autoplay-toggle:hover,
+.hero-swiper-button-next:hover {
+  background: var(--accent-color);
+}
+
+.hero-swiper-button-prev:focus-visible,
+.hero-swiper-autoplay-toggle:focus-visible,
+.hero-swiper-button-next:focus-visible {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 3px;
 }
 
 .hero [hidden] {
@@ -2106,6 +2195,10 @@ html[data-theme="dark"] .dark-background {
 
 html[data-theme="dark"] .hero {
   background-image: linear-gradient(rgba(8, 13, 20, 0.66), rgba(8, 13, 20, 0.66)), url("../img/bern1.png");
+}
+
+html[data-theme="dark"] .hero:before {
+  background: color-mix(in srgb, var(--background-color), transparent 15%);
 }
 
 html[data-theme="dark"] .hero h1 .vertec-highlight {

@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_CH">
   <meta property="og:site_name" content="FITS Digital">
-  <meta property="og:title" content="FITS Digital | Persönliche technische Unterstützung">
+  <meta property="og:title" content="FITS Digital | Freiamt IT-Services">
   <meta property="og:description" content="Praktische Hilfe bei Geräten, Dokumentenscans und digitalen Alltagsabläufen sowie Unterstützung bei Microsoft 365 und Vertec.">
   <meta property="og:url" content="https://fits-digital.ch/">
   <meta property="og:image" content="https://fits-digital.ch/assets/img/apple-touch-icon.png">
@@ -28,10 +28,28 @@
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    .service-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .service-badge-blue {
+      background-color: #0d6efd;
+    }
+
+    .service-badge-green {
+      background-color: #198754;
+    }
+  </style>
   <script src="assets/js/darkmode.js" defer></script>
 
   <!-- =======================================================
@@ -100,19 +118,48 @@
           <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="zoom-out">
             <div data-hero-panel="support">
               <h1><span class="microsoft-highlight">IT-Unterstützung</span>, die Sie weiterbringt.</h1>
-              <p>FITS Digital unterstützt Sie bei digitalen Fragen im Alltag und im Beruf – von Drucker, WLAN und Smartphone bis zum Einscannen von Dokumenten und der Vereinfachung wiederkehrender Abläufe. Für KMU gibt es zusätzlich Unterstützung bei Microsoft 365 und Vertec.</p>
-              <p>Per Fernzugriff mit RustDesk & TeamViewer in der ganzen Schweiz oder vor Ort in der Deutschschweiz.</p>
+              <p>FITS Digital (Freiamt IT-Services) unterstützt Privatpersonen und KMU bei digitalen Anliegen.</p>
+              <p>IT-Hilfe im Alltag · Microsoft 365 · Virtualisierung · Vertec</p>
+              <p>Vor Ort in der Deutschschweiz oder per Fernzugriff in der ganzen Schweiz.</p>
             </div>
             <div data-hero-panel="m365" hidden>
               <h1><span class="microsoft-highlight">Microsoft 365</span> – passend eingerichtet für den digitalen Arbeitsalltag.</h1>
-              <p>Eine gut strukturierte Microsoft-365-Umgebung erleichtert den Alltag und schafft eine solide Grundlage für die Zusammenarbeit. Die Einrichtung orientiert sich an Ihrem Bedarf.</p>
-              <p>Ob Neueinrichtung, Optimierung oder konkrete Fragen im Arbeitsalltag – die Unterstützung erfolgt auf Deutsch, Französisch oder Englisch.</p>
+              <p>Unterstützung bei der Tenant-Einrichtung und ausgewählten Fragen rund um Microsoft 365.</p>
+              <p>Beratung auf Deutsch, Französisch oder Englisch – vor Ort oder per Fernzugriff.</p>
             </div>
             <div class="hero-actions d-flex flex-wrap align-items-center">
               <a href="./#services" class="btn-get-started" data-hero-cta="support" data-service-target="support">IT-Hilfe entdecken</a>
               <a href="./#services" class="btn-get-started" data-hero-cta="m365" data-service-target="m365" hidden>Microsoft 365 entdecken</a>
               <button class="btn-secondary-service" type="button" data-hero-toggle aria-pressed="false">Unterstützung zu Microsoft 365</button>
               <a href="./#contact" class="btn-secondary-service">Anliegen besprechen</a>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 d-flex align-items-center justify-content-center" data-aos="fade-left">
+            <div class="swiper hero-swiper" aria-label="Illustrationen zur IT-Alltagshilfe">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <img
+                    src="assets/img/itsupp1.png"
+                    alt="IT-Alltagshilfe beim Einscannen von Dokumenten sowie bei Drucker-, WLAN-, E-Mail- und Geräteproblemen"
+                    class="hero-illustration"
+                    width="1536"
+                    height="1024"
+                    fetchpriority="high"
+                    decoding="async">
+                </div>
+              </div>
+              <div class="hero-swiper-controls">
+                <button class="hero-swiper-button-prev" type="button" aria-label="Vorherige Illustration">
+                  <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button class="hero-swiper-autoplay-toggle" type="button" aria-label="Automatischer Bildwechsel" aria-pressed="true" title="Automatischen Bildwechsel anhalten">
+                  <i class="bi bi-pause-fill" aria-hidden="true"></i>
+                </button>
+                <div class="swiper-pagination"></div>
+                <button class="hero-swiper-button-next" type="button" aria-label="Nächste Illustration">
+                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -129,23 +176,28 @@
 
           <div class="col-xl-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
             <div class="service-item position-relative">
+              <span class="badge rounded-pill service-badge service-badge-blue">praktische Erfahrung seit 2020</span>
+
               <div class="icon"><i class="bi bi-printer icon" aria-hidden="true"></i></div>
-              <h4><a href="./#services" class="stretched-link" data-service-target="support">Persönliche Gerätehilfe</a></h4>
-              <p>Hilfe bei Geräten, Verbindungen und Dokumenten – von der Fehlersuche bis zur Digitalisierung praktischer Alltagsabläufe.</p>
+              <h4><a href="./#services" class="stretched-link" data-service-target="support">IT-Hilfe im Alltag</a></h4>
+              <p>Unterstützung bei Geräten und digitalen Fragen im Alltag.</p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-xl-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
             <div class="service-item position-relative">
+              <span class="badge rounded-pill service-badge service-badge-blue">Neu im Portfolio seit 2026</span>
+
               <div class="icon"><i class="bi bi-microsoft icon"></i></div>
               <h4><a href="./#services" class="stretched-link" data-service-target="m365">Microsoft 365 einrichten</a></h4>
-              <p>Tenant-Grundsetup sowie erste Schritte mit SharePoint, OneDrive und Zugriffsrichtlinien.</p>
+              <p>Unterstützung bei der Tenant-Einrichtung und M365 für Ihr Unternehmen.</p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-xl-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
             <div class="service-item position-relative vertec-service-item">
-              
+              <span class="badge rounded-pill service-badge service-badge-green">Spezialisiert</span>
+
               <div class="icon">
                 <svg class="vertec-symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
                   <path d="M14 16 31 48 46 16"></path>
@@ -153,7 +205,7 @@
                 </svg>
               </div>
               <h4><a href="./#services" class="stretched-link" data-service-target="vertec">Vertec-Customizing</a></h4>
-              <p>Word- & Excelberichte, Auswertungen und Automatisierungen passend zu Ihren ERP-Abläufen.</p>
+              <p>Vertec an Ihre Arbeitsabläufe anpassen und erweitern.</p>
             </div>
           </div><!-- End Service Item -->
         </div>
@@ -420,18 +472,7 @@
               <div class="faq-item faq-active">
                 <h3>Wie läuft eine Zusammenarbeit ab?</h3>
                 <div class="faq-content">
-                  <p>1. Kontaktaufnahme: Sie schildern Ihr Anliegen per E-Mail, über das <a href="./#contact">Kontaktformular</a> oder telefonisch.<br>
-                    2. Wir klären Anliegen, Vorgehen und voraussichtliche Kosten.<br>
-                    3. Sie erhalten eine Offerte oder eine schriftliche Bestätigung von Umfang und Stundensatz.<br>
-                    4. Nach Ihrer Freigabe setzen wir den Auftrag um und besprechen gemeinsam das Ergebnis.</p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
-
-              <div class="faq-item">
-                <h3>Helfen Sie auch bei Drucker, Telefon oder Smartphone?</h3>
-                <div class="faq-content">
-                  <p>Ja. Hilfe gibt es bei Einrichtung, Verbindung und Fehlersuche – etwa bei Druckern, Telefonen und Smartphones. Viele Probleme lassen sich per Fernzugriff lösen.</p>
+                  <p>Nach Ihrer Kontaktaufnahme erfasse ich Ihr Anliegen, bespreche offene Fragen und erstelle bei Bedarf eine Offerte. Nach Ihrer Freigabe kann ich die vereinbarten Arbeiten direkt umsetzen.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
@@ -439,31 +480,15 @@
               <div class="faq-item">
                 <h3>Gibt es ein kostenloses Erstgespräch?</h3>
                 <div class="faq-content">
-                  <p>Das Erstgespräch für Neukundinnen und Neukunden dauert bis zu 30 Minuten und ist kostenlos. Es dient dazu, Ihr Anliegen und die nächsten Schritte zu besprechen; eine technische Analyse oder Fehlerbehebung ist nicht inbegriffen. Umfang und Kosten einer anschliessenden Unterstützung werden vorab geklärt.</p>
+                  <p>Das kostenlose Erstgespräch für Neukundinnen und Neukunden dauert bis zu 30 Minuten. Dabei besprechen wir Ihr Anliegen und mögliche nächste Schritte. Eine technische Analyse oder Fehlerbehebung ist nicht inbegriffen. Kostenpflichtige Arbeiten beginnen erst nach Ihrer verbindlichen Freigabe der Offerte per E-Mail.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>In welchen Sprachen beraten Sie?</h3>
+                <h3>Was ist der Servicevertrag?</h3>
                 <div class="faq-content">
-                  <p>Beratung ist auf Deutsch, Französisch oder Englisch möglich.</p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
-
-              <div class="faq-item">
-                <h3>Welche Themen umfasst die Microsoft-365-Unterstützung?</h3>
-                <div class="faq-content">
-                  <p>Die Unterstützung umfasst die Grundeinrichtung, Benutzerkonten und Zugriffsrechte sowie erste Schritte mit SharePoint und OneDrive. Welche Lösung zu Ihrem Betrieb passt, klären wir gemeinsam.</p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
-
-              <div class="faq-item vertec-faq-item">
-                <h3>Was versteht man unter Vertec-Customizing?</h3>
-                <div class="faq-content">
-                  <p>Beim Customizing werden Standardfunktionen an Ihre Arbeitsabläufe angepasst – etwa durch Auswertungen, Berichtsvorlagen, Python-Scripting und passende Konzepte. <a href="https://www.vertec.com/de-ch/kb/kat/customizing/" target="_blank" rel="noopener noreferrer"><br>Mehr zum Thema in der Vertec Knowledge Base</a>.</p>
+                  <p>Der jährliche Servicevertrag bietet vergünstigte Unterstützung bei kleineren alltäglichen IT-Anliegen – zum Beispiel, wenn der Drucker nicht funktioniert oder ein neues Smartphone eingerichtet werden soll. Pro Kalenderjahr sind die ersten vier Arbeitsstunden inklusive; die kleinste Abrechnungseinheit beträgt 15 Minuten. Anschliessend erhalten weitere vier Arbeitsstunden 50 % Rabatt auf den normalen Stundensatz. Danach ist das Kontingent für das laufende Jahr aufgebraucht und zusätzliche Leistungen werden zum regulären Stundensatz berechnet.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
@@ -471,7 +496,23 @@
               <div class="faq-item">
                 <h3>Wie setzen sich die Kosten zusammen?</h3>
                 <div class="faq-content">
-                  <p>Es gibt zwei Abrechnungsarten: Bei einer Abrechnung nach Aufwand gilt der Stundensatz von {{hourlyRate}} pro Stunde. Umfang und Kosten werden vorab schriftlich bestätigt; andernfalls erhalten Sie eine Offerte. Alternativ ist ein Pauschalauftrag möglich. In diesem Fall erhalten Sie vor Beginn eine Offerte mit Kosten und Zahlungsbedingungen; eine gegebenenfalls vereinbarte Anzahlung wird darin festgehalten. Bei vereinbarten Einsätzen vor Ort kommen Spesen von {{expensesPerKm}} pro gefahrenem Kilometer hinzu. Die voraussichtlichen Kosten werden vorab besprochen.</p>
+                  <p>Es gibt mehrere Abrechnungsarten: Bei einer Abrechnung nach Aufwand gilt Grundsätzlich der Stundensatz von {{hourlyRate}}. Umfang und Kosten werden vorab schriftlich bestätigt; andernfalls erhalten Sie eine Offerte. Alternativ ist ein Pauschalauftrag möglich. In diesem Fall erhalten Sie vor Beginn eine Offerte mit Kosten und Zahlungsbedingungen; eine gegebenenfalls vereinbarte Anzahlung wird darin festgehalten. Bei vereinbarten Einsätzen vor Ort kommen Spesen von {{expensesPerKm}} pro gefahrenem Kilometer hinzu.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div><!-- End Faq item-->
+
+              <div class="faq-item">
+                <h3>Für KMU: Welche Themen umfasst die Microsoft-365-Unterstützung?</h3>
+                <div class="faq-content">
+                  <p>Die Unterstützung umfasst die Grundeinrichtung, Benutzerkonten und Zugriffsrechte sowie erste Schritte mit SharePoint und OneDrive. Welche Lösung zu Ihrem Betrieb passt, klären wir gemeinsam.</p>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div><!-- End Faq item-->
+
+              <div class="faq-item vertec-faq-item">
+                <h3>Für KMU: Was versteht man unter Vertec-Customizing?</h3>
+                <div class="faq-content">
+                  <p>Beim Customizing werden Standardfunktionen an Ihre Arbeitsabläufe angepasst – etwa durch Auswertungen, Berichtsvorlagen, Python-Scripting und passende Konzepte. <a href="https://www.vertec.com/de-ch/kb/kat/customizing/" target="_blank" rel="noopener noreferrer"><br>Mehr zum Thema in der Vertec Knowledge Base</a>.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
@@ -656,6 +697,7 @@
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/js/custom.js"></script>
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>

@@ -10,6 +10,15 @@
 const akuiEmail = "consulting@fits-digital.ch";
 const contactEmail = "info@fits-digital.ch";
 const businessName = "FITS Digital";
+const heroswipepics = {
+  slides: [
+    { src: "assets/img/itsupp1.png", alt: "IT-Alltagshilfe beim Einscannen von Dokumenten mit Drucker-, WLAN- und E-Mail-Symbolen" },
+    { src: "assets/img/itsupp2.png", alt: "Dokumentenscan mit Scanner, Laptop und Hinweisen auf Drucker- und WLAN-Probleme" },
+    //{ src: "assets/img/itsupp3.png", alt: "Persönliche IT-Hilfe bei WLAN-Problemen und beim Einscannen von Dokumenten" },
+    //{ src: "assets/img/itsupp4.png", alt: "Schreibtisch mit Dokumentenscanner, Laptop, Drucker-, WLAN- und Smartphone-Symbolen" }
+  ],
+  autoplayDelay: 2400 // 4s
+};
 const businessAbbreviation = "FITS"; // Abkürzung
 const businessRegion = "Deutschschweiz"; // Rest nur Fernwartung
 const websiteOrigin = "https://fits-digital.ch"; 
@@ -31,11 +40,11 @@ const copyrightYear = foundingYear === currentYear
   ? `${foundingYear}`
   : `${foundingYear} - ${currentYear}`;
 
-const companyAddress = [
+const companyAddress = [ // Impressum only. 
   `${businessName}, Inh. ${ownerName}`,
-  "c/o <anbieter>",
-  "_Strasse_ _Nr_",
-  "_Plz_ _Ort_"
+  "c/o JL Consulting Group GmbH#3133",
+  "Zürcherstrasse 84",
+  "8852 Altendorf"
 ].join("\n");
 
 // ===== 2) PLATZHALTER ({{key}} im HTML) ================================
@@ -108,6 +117,93 @@ Object.entries(bindings).forEach(([selector, apply]) => {
 });
 
 // ===== 4) VERHALTEN ====================================================
+
+// --- Hero: Illustrationen automatisch wechseln ---
+const heroSwiperElement = document.querySelector(".hero-swiper");
+if (heroSwiperElement && heroswipepics.slides.length > 1) {
+  if (typeof window.Swiper !== "function") {
+    console.error("Der Hero-Bildwechsel konnte nicht gestartet werden: Swiper ist nicht geladen.");
+  } else {
+    const heroSwiperWrapper = heroSwiperElement.querySelector(".swiper-wrapper");
+    const heroSwiperInitialSlide = heroSwiperWrapper?.querySelector(".swiper-slide");
+
+    if (heroSwiperWrapper && heroSwiperInitialSlide) {
+      heroswipepics.slides.slice(1).forEach(({ src, alt }) => {
+        const slide = document.createElement("div");
+        slide.className = "swiper-slide";
+
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = alt;
+        image.className = "hero-illustration";
+        image.width = 1536;
+        image.height = 1024;
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        slide.append(image);
+        heroSwiperWrapper.append(slide);
+      });
+
+      const heroSwiper = new window.Swiper(heroSwiperElement, {
+        loop: true,
+        speed: 500,
+        autoplay: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? false
+          : {
+              delay: heroswipepics.autoplayDelay,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true
+            },
+        pagination: {
+          el: heroSwiperElement.querySelector(".swiper-pagination"),
+          clickable: true
+        },
+        navigation: {
+          nextEl: heroSwiperElement.querySelector(".hero-swiper-button-next"),
+          prevEl: heroSwiperElement.querySelector(".hero-swiper-button-prev")
+        },
+        keyboard: {
+          enabled: true,
+          onlyInViewport: true
+        },
+        a11y: {
+          prevSlideMessage: "Vorherige Illustration",
+          nextSlideMessage: "Nächste Illustration",
+          paginationBulletMessage: "Zu Illustration {{index}}"
+        }
+      });
+
+      const autoplayToggle = heroSwiperElement.querySelector(".hero-swiper-autoplay-toggle");
+      if (autoplayToggle) {
+        const updateAutoplayToggle = () => {
+          const isRunning = heroSwiper.autoplay.running;
+          const actionLabel = isRunning
+            ? "Automatischen Bildwechsel anhalten"
+            : "Automatischen Bildwechsel starten";
+
+          autoplayToggle.setAttribute("aria-pressed", String(isRunning));
+          autoplayToggle.setAttribute("title", actionLabel);
+          autoplayToggle.querySelector("i")?.classList.replace(
+            isRunning ? "bi-play-fill" : "bi-pause-fill",
+            isRunning ? "bi-pause-fill" : "bi-play-fill"
+          );
+        };
+
+        autoplayToggle.addEventListener("click", () => {
+          if (heroSwiper.autoplay.running) {
+            heroSwiper.autoplay.stop();
+          } else {
+            heroSwiper.autoplay.start();
+          }
+          updateAutoplayToggle();
+        });
+
+        updateAutoplayToggle();
+      }
+    }
+  }
+}
 
 // --- Hero: Umschalter Gerätehilfe / Microsoft 365 ---
 document.querySelectorAll("[data-hero-toggle]").forEach((toggle) => {

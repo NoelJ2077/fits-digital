@@ -1,6 +1,6 @@
 # FITS Digital
 
-Persönliche IT-Unterstützung für Privatpersonen und KMU – verständlich und passend zu Ihrem Bedarf.
+FITS Digital – Freiamt IT-Services: IT-Unterstützung für Privatpersonen und KMU, verständlich und passend zu Ihrem Bedarf.
 
 ## Angebot
 
